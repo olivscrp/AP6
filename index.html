@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meridian Health Hospital — a fictional demo hospital website built with HTML, CSS and vanilla JavaScript for the AP6 course.">
+  <meta name="theme-color" content="#0b2f5b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231573cc'/><path d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Meridian Health Hospital | Compassionate Care in Greenfield City</title>
+  <script>
+    /* Marks the page as "JavaScript is on" so scroll-reveal effects run.
+       Safety net: if the scripts ever fail to load, the content stays visible. */
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__HMS_REVEAL_OK !== true) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 1500);
+    });
+  </script>
+</head>
+
+<body data-page="home">
+
+  <!-- Shared header + footer are rendered by js/ui.js -->
+  <div id="app-header"></div>
+
+  <main id="main">
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-eyebrow"><span data-icon="heart" data-icon-size="15"></span> Serving Greenfield City since 1998</span>
+          <h1>Compassionate care for <em>every family</em>, every single day.</h1>
+          <p>
+            Meridian Health Hospital brings together specialist doctors, modern diagnostics
+            and a 24-hour emergency team — so your family gets the right care without the wait.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="appointment.html">
+              <span data-icon="calendar" data-icon-size="17"></span> Book an appointment
+            </a>
+            <a class="btn btn-ghost" href="services.html">
+              Explore our services <span data-icon="arrowRight" data-icon-size="16"></span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span><span data-icon="check" data-icon-size="16"></span> 50+ specialist doctors</span>
+            <span><span data-icon="check" data-icon-size="16"></span> Emergency open 24/7</span>
+            <span><span data-icon="check" data-icon-size="16"></span> Most reports the same day</span>
+          </div>
+        </div>
+
+        <!-- Emergency contact card -->
+        <aside class="emergency-card" aria-label="Emergency contact">
+          <div class="emergency-card-head">
+            <span class="card-icon" data-icon="alert" data-icon-size="24"></span>
+            <div>
+              <h3>Emergency? We are here 24/7</h3>
+              <p>Ambulance dispatch &amp; trauma response</p>
+            </div>
+          </div>
+
+          <a class="emergency-number" href="tel:+18005550119" data-hospital-tel="emergencyPhone"></a>
+
+          <ul class="emergency-list">
+            <li>
+              <span data-icon="phone" data-icon-size="17"></span>
+              <span>Ambulance dispatch: <a href="tel:+18005550100" data-hospital-tel="ambulancePhone"></a></span>
+            </li>
+            <li>
+              <span data-icon="pin" data-icon-size="17"></span>
+              <span data-hospital="address"></span>
+            </li>
+            <li>
+              <span data-icon="clock" data-icon-size="17"></span>
+              <span>Emergency &amp; ambulance: open 24 hours, all days</span>
+            </li>
+          </ul>
+
+          <a class="btn btn-primary btn-block" href="appointment.html">
+            <span data-icon="calendar" data-icon-size="16"></span> Request an appointment
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== IN-PAGE SECTION NAV ===================== -->
+    <nav class="section-nav" id="section-nav" aria-label="On this page">
+      <div class="container">
+        <div class="section-nav-inner">
+          <a href="#about" class="is-active">About us</a>
+          <a href="#services">Services</a>
+          <a href="#doctors">Specialists</a>
+          <a href="#hours">Opening hours</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <span class="section-eyebrow"><span data-icon="award" data-icon-size="14"></span> Who we are</span>
+            <h2 class="section-title">A neighbourhood hospital with big-city expertise</h2>
+            <p class="section-sub">
+              Meridian Health Hospital is a fictional, multi-speciality hospital created for this
+              programming course. It shows how a real hospital website can work — searching for
+              doctors, booking visits and managing appointments — using only HTML, CSS and
+              JavaScript.
+            </p>
+
+            <div class="about-points">
+              <div class="about-point">
+                <span class="about-point-icon" data-icon="stethoscope" data-icon-size="22"></span>
+                <div>
+                  <h4>Experienced specialists</h4>
+                  <p>Consultant doctors across twelve departments with clear availability schedules.</p>
+                </div>
+              </div>
+              <div class="about-point">
+                <span class="about-point-icon" data-icon="flask" data-icon-size="22"></span>
+                <div>
+                  <h4>Modern diagnostics</h4>
+                  <p>Laboratory and imaging services with quick, easy-to-read reports.</p>
+                </div>
+              </div>
+              <div class="about-point">
+                <span class="about-point-icon" data-icon="lock" data-icon-size="22"></span>
+                <div>
+                  <h4>Private by design</h4>
+                  <p>Every record stays inside your own browser — this demo stores no real data.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-panel reveal" style="--delay:120ms">
+            <h3><span data-icon="star" data-icon-size="20"></span> Why patients choose Meridian</h3>
+            <ul class="tick-list">
+              <li><span data-icon="check" data-icon-size="15"></span><span>Same-day appointments for most departments</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Transparent consultation fees shown before booking</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Wheelchair-friendly access on every floor</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Free health camps every second Saturday</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Ambulance coverage across the whole city</span></li>
+            </ul>
+            <a class="btn btn-soft" href="doctors.html">
+              Meet our doctors <span data-icon="arrowRight" data-icon-size="15"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Statistics (counted up by js/main.js) -->
+        <div class="stats-grid mt-2" id="stats-grid" aria-label="Hospital statistics"></div>
+      </div>
+    </section>
+
+    <!-- =========================== SERVICES =========================== -->
+    <section class="section section--tint" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow"><span data-icon="medkit" data-icon-size="14"></span> What we do</span>
+          <h2 class="section-title">Departments &amp; medical services</h2>
+          <p class="section-sub">
+            Twelve departments covering consultation, diagnostics, surgery and emergency care.
+            Search the full list on our services page.
+          </p>
+        </div>
+
+        <div class="services-grid" id="services-preview"></div>
+
+        <div class="text-center mt-2">
+          <a class="btn btn-primary" href="services.html">
+            View all services <span data-icon="arrowRight" data-icon-size="16"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== DOCTORS =========================== -->
+    <section class="section section--white" id="doctors">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow"><span data-icon="user" data-icon-size="14"></span> Our team</span>
+          <h2 class="section-title">Meet a few of our specialists</h2>
+          <p class="section-sub">
+            Check who is available today, then book a time that suits you.
+          </p>
+        </div>
+
+        <div class="doctors-grid" id="doctors-preview"></div>
+
+        <div class="text-center mt-2">
+          <a class="btn btn-ghost" href="doctors.html">
+            Full doctor directory <span data-icon="arrowRight" data-icon-size="16"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= OPERATING HOURS ======================= -->
+    <section class="section section--tint" id="hours">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow"><span data-icon="clock" data-icon-size="14"></span> Plan your visit</span>
+          <h2 class="section-title">Operating hours</h2>
+          <p class="section-sub">Outpatient clinics run daily — emergency care never closes.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3><span data-icon="calendar" data-icon-size="18"></span> Clinic timings</h3>
+            <div class="hours-list" id="hours-body">
+              <p class="field-hint">Loading opening hours…</p>
+            </div>
+          </div>
+
+          <div class="card info-card--emergency reveal" style="--delay:120ms">
+            <h3><span data-icon="alert" data-icon-size="18"></span> Emergency &amp; ambulance</h3>
+            <p>
+              Our emergency wing and trauma bay operate <strong>24 hours a day, 365 days a year</strong>.
+              For a life-threatening emergency, call the number below before you travel.
+            </p>
+            <ul class="emergency-list">
+              <li>
+                <span data-icon="phone" data-icon-size="17"></span>
+                <span>Emergency desk: <a href="tel:+18005550119" data-hospital-tel="emergencyPhone"></a></span>
+              </li>
+              <li>
+                <span data-icon="phone" data-icon-size="17"></span>
+                <span>Ambulance: <a href="tel:+18005550100" data-hospital-tel="ambulancePhone"></a></span>
+              </li>
+              <li>
+                <span data-icon="mail" data-icon-size="17"></span>
+                <span>Email: <a href="mailto:care@meridianhealth.example" data-hospital-tel="email"></a></span>
+              </li>
+            </ul>
+            <a class="btn btn-primary btn-block mt-2" href="appointment.html">
+              <span data-icon="calendar" data-icon-size="16"></span> Book a non-emergency visit
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== CONTACT =========================== -->
+    <section class="section section--white" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow"><span data-icon="pin" data-icon-size="14"></span> Get in touch</span>
+          <h2 class="section-title">Contact information</h2>
+          <p class="section-sub">Questions about an appointment? Our reception team is happy to help.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <span class="contact-icon" data-icon="pin" data-icon-size="24"></span>
+            <h3>Visit us</h3>
+            <p data-hospital="address"></p>
+          </div>
+
+          <div class="contact-card reveal" style="--delay:80ms">
+            <span class="contact-icon" data-icon="phone" data-icon-size="24"></span>
+            <h3>Call reception</h3>
+            <p><a href="tel:+18005550142" data-hospital-tel="phone"></a></p>
+            <p class="field-hint" data-hospital="receptionHours"></p>
+          </div>
+
+          <div class="contact-card reveal" style="--delay:160ms">
+            <span class="contact-icon" data-icon="mail" data-icon-size="24"></span>
+            <h3>Email us</h3>
+            <p><a href="mailto:care@meridianhealth.example" data-hospital-tel="email"></a></p>
+            <p class="field-hint">Replies within one working day</p>
+          </div>
+
+          <div class="contact-card contact-card--emergency reveal" style="--delay:240ms">
+            <span class="contact-icon" data-icon="alert" data-icon-size="24"></span>
+            <h3>Emergency</h3>
+            <p><strong><a href="tel:+18005550119" data-hospital-tel="emergencyPhone"></a></strong></p>
+            <p class="field-hint">Open 24 hours · ambulance available</p>
+          </div>
+        </div>
+
+        <!-- Call-to-action band -->
+        <div class="cta-band mt-2 reveal">
+          <div>
+            <h2>Ready to see a doctor?</h2>
+            <p>Choose a department, pick a doctor and confirm a time in under a minute.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a class="btn btn-primary" href="appointment.html">
+              <span data-icon="calendar" data-icon-size="16"></span> Book appointment
+            </a>
+            <a class="btn btn-ghost" href="manage.html">
+              <span data-icon="clipboard" data-icon-size="16"></span> Manage appointments
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts are loaded in dependency order (see README.md) -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/doctors.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

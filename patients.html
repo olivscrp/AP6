@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Patient registration form at Meridian Health Hospital — a fictional demo website for the AP6 course.">
+  <meta name="theme-color" content="#0b2f5b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231573cc'/><path d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Patient Registration | Meridian Health Hospital</title>
+  <script>
+    /* Marks the page as "JavaScript is on" so scroll-reveal effects run.
+       Safety net: if the scripts ever fail to load, the content stays visible. */
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__HMS_REVEAL_OK !== true) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 1500);
+    });
+  </script>
+</head>
+
+<body data-page="patients">
+
+  <div id="app-header"></div>
+
+  <main id="main">
+
+    <!-- ========================= PAGE BANNER ========================= -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Register patient</span>
+        </nav>
+        <h1>Patient registration</h1>
+        <p>
+          Create a demo patient record so the name is suggested automatically when you
+          book an appointment. Everything stays in this browser.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================= REGISTRATION ========================= -->
+    <section class="section">
+      <div class="container booking-grid">
+
+        <!-- ---------------------- The form ---------------------- -->
+        <div>
+          <div class="form-card">
+            <h2 class="section-title" style="font-size:1.45rem">New patient record</h2>
+            <p class="field-hint">
+              Use fictional data only. This form is a JavaScript validation exercise —
+              it does not create a real medical record.
+            </p>
+
+            <form id="patient-form" novalidate>
+
+              <div data-form-summary hidden></div>
+              <div data-patient-summary hidden style="margin-top:0"></div>
+
+              <h3 class="form-section-title">
+                <span data-icon="user" data-icon-size="17"></span> Personal details
+              </h3>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fullName">Full name <span class="optional">*</span></label>
+                  <input class="input" type="text" id="fullName" name="fullName"
+                         placeholder="e.g. Jordan Lee" autocomplete="name"
+                         aria-describedby="fullName-error">
+                  <span class="field-error" id="fullName-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="age">Age <span class="optional">*</span></label>
+                  <input class="input" type="number" id="age" name="age" min="0" max="120"
+                         placeholder="e.g. 32" inputmode="numeric"
+                         aria-describedby="age-error">
+                  <span class="field-error" id="age-error"></span>
+                </div>
+
+                <div class="field field--full">
+                  <span class="field-label" id="gender-label">Gender <span class="optional">*</span></span>
+                  <div class="radio-group" id="gender-options" role="radiogroup"
+                       aria-labelledby="gender-label"></div>
+                  <span class="field-error" id="gender-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="blood-group">Blood group <span class="optional">*</span></label>
+                  <select class="select" id="blood-group" name="bloodGroup"
+                          aria-describedby="bloodGroup-error">
+                    <option value="">Select blood group</option>
+                  </select>
+                  <span class="field-error" id="bloodGroup-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="patient-phone">Contact phone <span class="optional">*</span></label>
+                  <input class="input" type="tel" id="patient-phone" name="phone"
+                         placeholder="+1 (555) 013-0000" autocomplete="tel"
+                         aria-describedby="phone-error">
+                  <span class="field-error" id="phone-error"></span>
+                </div>
+
+                <div class="field field--full">
+                  <label for="patient-email">
+                    Email <span class="optional">(optional)</span>
+                  </label>
+                  <input class="input" type="email" id="patient-email" name="email"
+                         placeholder="jordan.lee@example.com" autocomplete="email"
+                         aria-describedby="email-error">
+                  <span class="field-error" id="email-error"></span>
+                </div>
+              </div>
+
+              <h3 class="form-section-title">
+                <span data-icon="clipboard" data-icon-size="17"></span> Contact &amp; notes
+              </h3>
+
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="address">Home address <span class="optional">*</span></label>
+                  <textarea class="textarea" id="address" name="address"
+                            placeholder="e.g. 18 Park Road, Greenfield City"
+                            aria-describedby="address-error"></textarea>
+                  <span class="field-error" id="address-error"></span>
+                </div>
+
+                <div class="field field--full">
+                  <label for="allergies">
+                    Known allergies <span class="optional">(optional)</span>
+                  </label>
+                  <input class="input" type="text" id="allergies" name="allergies"
+                         placeholder="e.g. Penicillin, dust — or “None”"
+                         aria-describedby="allergies-error">
+                  <span class="field-error" id="allergies-error"></span>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:1.2rem">
+                <label class="checkbox-field" for="consent">
+                  <input type="checkbox" id="consent" name="consent">
+                  <span>
+                    I confirm this is a <strong>demo record for coursework</strong> and contains
+                    no real patient information.
+                  </span>
+                </label>
+                <span class="field-error" id="consent-error"></span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                  <span data-icon="check" data-icon-size="17"></span> Register patient
+                </button>
+                <button class="btn btn-ghost" type="reset">Clear form</button>
+                <a class="btn btn-soft" href="appointment.html">
+                  <span data-icon="calendar" data-icon-size="16"></span> Book appointment
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ---------------------- Sidebar ---------------------- -->
+        <aside class="form-aside" aria-label="Registration help">
+          <div class="info-card">
+            <h3><span data-icon="info" data-icon-size="18"></span> What this page demonstrates</h3>
+            <ul class="tick-list">
+              <li><span data-icon="check" data-icon-size="15"></span><span>Custom validation rules (age, phone, optional email)</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Radio buttons and drop-downs built from arrays</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Saving objects with <code>localStorage</code></span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Live search over the saved list</span></li>
+              <li><span data-icon="check" data-icon-size="15"></span><span>Delete confirmation with <code>window.confirm()</code></span></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3><span data-icon="shield" data-icon-size="18"></span> Privacy note</h3>
+            <p class="privacy-note">
+              <span data-icon="lock" data-icon-size="17"></span>
+              <span>
+                Records are kept only in this browser's <code>localStorage</code>. Clearing your
+                browser data removes them permanently.
+              </span>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= REGISTERED LIST ====================== -->
+    <section class="section section--tint" id="registered">
+      <div class="container">
+        <div class="section-head section-head--left reveal">
+          <span class="section-eyebrow"><span data-icon="users" data-icon-size="14"></span> Saved records</span>
+          <h2 class="section-title">Registered patients</h2>
+          <p class="section-sub">Demo records stored in this browser. Search, book or delete them.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="field field--wide">
+            <label class="field-label" for="patient-search">Search patients</label>
+            <div class="search-box">
+              <span data-icon="search" data-icon-size="18"></span>
+              <input class="input" type="search" id="patient-search"
+                     placeholder="Search by name, ID, phone or blood group…"
+                     autocomplete="off">
+            </div>
+          </div>
+          <p class="results-note" id="patient-count" role="status" style="align-self:center;margin:0">
+            Loading patients…
+          </p>
+        </div>
+
+        <div class="patients-list" id="patients-list"></div>
+        <div id="patients-empty" hidden></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/doctors.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

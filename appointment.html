@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book an appointment at Meridian Health Hospital — a fictional demo website for the AP6 course.">
+  <meta name="theme-color" content="#0b2f5b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231573cc'/><path d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Book an Appointment | Meridian Health Hospital</title>
+  <script>
+    /* Marks the page as "JavaScript is on" so scroll-reveal effects run.
+       Safety net: if the scripts ever fail to load, the content stays visible. */
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__HMS_REVEAL_OK !== true) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 1500);
+    });
+  </script>
+</head>
+
+<body data-page="appointment">
+
+  <div id="app-header"></div>
+
+  <main id="main">
+
+    <!-- ========================= PAGE BANNER ========================= -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Book an appointment</span>
+        </nav>
+        <h1>Book an appointment</h1>
+        <p>
+          Fill in the form below, pick a department and doctor, then choose a date and time.
+          The booking is saved in your browser only.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== BOOKING FORM ========================= -->
+    <section class="section">
+      <div class="container booking-grid">
+
+        <!-- ---------------------- The form ---------------------- -->
+        <div>
+          <div class="form-card">
+            <h2 class="section-title" style="font-size:1.45rem">Appointment request</h2>
+            <p class="field-hint">
+              Fields marked with <span aria-hidden="true">*</span> are required.
+              All information here is fictional — do not enter real patient details.
+            </p>
+
+            <!-- Validation rules live in js/appointments.js -->
+            <form id="booking-form" novalidate>
+
+              <!-- Summary box for form-level errors -->
+              <div data-form-summary hidden></div>
+
+              <h3 class="form-section-title">
+                <span data-icon="user" data-icon-size="17"></span> Patient details
+              </h3>
+
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="patientName">Patient full name <span class="optional">*</span></label>
+                  <input class="input" type="text" id="patientName" name="patientName"
+                         list="patient-datalist" placeholder="e.g. Alex Morgan"
+                         autocomplete="name" aria-describedby="patientName-error">
+                  <datalist id="patient-datalist"></datalist>
+                  <span class="field-hint">Registered patients are suggested as you type.</span>
+                  <span class="field-error" id="patientName-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Contact phone <span class="optional">*</span></label>
+                  <input class="input" type="tel" id="phone" name="phone"
+                         placeholder="+1 (555) 013-0000" autocomplete="tel"
+                         aria-describedby="phone-error">
+                  <span class="field-error" id="phone-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email address <span class="optional">*</span></label>
+                  <input class="input" type="email" id="email" name="email"
+                         placeholder="alex.morgan@example.com" autocomplete="email"
+                         aria-describedby="email-error">
+                  <span class="field-error" id="email-error"></span>
+                </div>
+              </div>
+
+              <h3 class="form-section-title">
+                <span data-icon="calendar" data-icon-size="17"></span> Appointment choice
+              </h3>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="department-select">Department <span class="optional">*</span></label>
+                  <select class="select" id="department-select" name="departmentId"
+                          aria-describedby="departmentId-error">
+                    <option value="">Select a department</option>
+                  </select>
+                  <span class="field-error" id="departmentId-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="doctor-select">Doctor <span class="optional">*</span></label>
+                  <select class="select" id="doctor-select" name="doctorId"
+                          aria-describedby="doctorId-error">
+                    <option value="">Select a department first</option>
+                  </select>
+                  <span class="field-hint">Doctors on leave cannot be selected.</span>
+                  <span class="field-error" id="doctorId-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="date-input">Date <span class="optional">*</span></label>
+                  <input class="input" type="date" id="date-input" name="date"
+                         aria-describedby="date-error">
+                  <span class="field-error" id="date-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="time-select">Time slot <span class="optional">*</span></label>
+                  <select class="select" id="time-select" name="time"
+                          aria-describedby="time-error">
+                    <option value="">Select a time</option>
+                  </select>
+                  <span class="field-error" id="time-error"></span>
+                </div>
+
+                <div class="field field--full">
+                  <label for="reason">
+                    Reason for visit <span class="optional">(optional)</span>
+                  </label>
+                  <textarea class="textarea" id="reason" name="reason"
+                            placeholder="e.g. Follow-up consultation for recurring knee pain"
+                            aria-describedby="reason-error"></textarea>
+                  <span class="field-hint">Up to 200 characters.</span>
+                  <span class="field-error" id="reason-error"></span>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:1.2rem">
+                <label class="checkbox-field" for="consent">
+                  <input type="checkbox" id="consent" name="consent">
+                  <span>
+                    I understand this is a <strong>fictional academic project</strong>. I will not
+                    enter real personal or medical information.
+                  </span>
+                </label>
+                <span class="field-error" id="consent-error"></span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                  <span data-icon="check" data-icon-size="17"></span> Confirm appointment
+                </button>
+                <button class="btn btn-ghost" type="reset" id="booking-reset">
+                  Clear form
+                </button>
+                <a class="btn btn-soft" href="manage.html">
+                  <span data-icon="clipboard" data-icon-size="16"></span> View appointments
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Success panel (hidden until a booking is saved) -->
+          <div id="booking-result" hidden style="margin-top:1.4rem"></div>
+        </div>
+
+        <!-- ---------------------- Sidebar ---------------------- -->
+        <aside class="form-aside" aria-label="Booking help">
+
+          <div class="info-card">
+            <h3><span data-icon="info" data-icon-size="18"></span> How booking works</h3>
+            <ol class="steps">
+              <li>
+                <div>
+                  <strong>Choose a department</strong>
+                  The doctor list updates automatically.
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Pick a doctor &amp; slot</strong>
+                  Available days are shown in the doctor list.
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Confirm your request</strong>
+                  You get an appointment ID straight away.
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Manage it later</strong>
+                  Search, filter or cancel from the manage page.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="info-card info-card--emergency">
+            <h3><span data-icon="alert" data-icon-size="18"></span> Emergency?</h3>
+            <p>
+              For urgent or life-threatening problems, do not use this form — call our
+              emergency desk immediately.
+            </p>
+            <a class="btn btn-primary btn-block" href="tel:+18005550119">
+              <span data-icon="phone" data-icon-size="16"></span>
+              <strong data-hospital="emergencyPhone"></strong>
+            </a>
+          </div>
+
+          <div class="info-card">
+            <p class="privacy-note">
+              <span data-icon="lock" data-icon-size="17"></span>
+              <span>
+                Appointments are stored with <code>localStorage</code> inside this browser only.
+                Nothing is uploaded, and the demo records are all fictional.
+              </span>
+            </p>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/doctors.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

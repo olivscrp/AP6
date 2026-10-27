@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View, search, filter and cancel appointments at Meridian Health Hospital — a fictional demo website for the AP6 course.">
+  <meta name="theme-color" content="#0b2f5b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231573cc'/><path d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Manage Appointments | Meridian Health Hospital</title>
+  <script>
+    /* Marks the page as "JavaScript is on" so scroll-reveal effects run.
+       Safety net: if the scripts ever fail to load, the content stays visible. */
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__HMS_REVEAL_OK !== true) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 1500);
+    });
+  </script>
+</head>
+
+<body data-page="manage">
+
+  <div id="app-header"></div>
+
+  <main id="main">
+
+    <!-- ========================= PAGE BANNER ========================= -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Manage appointments</span>
+        </nav>
+        <h1>Manage appointments</h1>
+        <p>
+          Search, filter, sort, confirm or cancel every appointment saved in this browser.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================== CONTENT =========================== -->
+    <section class="section">
+      <div class="container">
+
+        <!-- Statistics (rendered by js/appointments.js) -->
+        <div class="manage-stats" id="manage-stats" aria-label="Appointment statistics"></div>
+
+        <!-- Filters -->
+        <div class="toolbar">
+          <div class="field field--wide">
+            <label class="field-label" for="manage-search">Search</label>
+            <div class="search-box">
+              <span data-icon="search" data-icon-size="18"></span>
+              <input class="input" type="search" id="manage-search"
+                     placeholder="Search by appointment ID, patient, phone or doctor…"
+                     autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="manage-status">Status</label>
+            <select class="select" id="manage-status">
+              <option value="">All statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="manage-department">Department</label>
+            <select class="select" id="manage-department">
+              <option value="">All departments</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="manage-sort">Sort by</label>
+            <select class="select" id="manage-sort">
+              <option value="date-asc">Date (soonest first)</option>
+              <option value="date-desc">Date (latest first)</option>
+              <option value="name">Patient name (A–Z)</option>
+              <option value="id">Appointment ID</option>
+            </select>
+          </div>
+
+          <button class="btn btn-ghost" type="button" id="manage-clear">
+            <span data-icon="refresh" data-icon-size="16"></span> Clear
+          </button>
+        </div>
+
+        <!-- Results -->
+        <div class="manage-head">
+          <p class="results-note" id="result-count" role="status">Loading appointments…</p>
+          <button class="btn btn-danger-soft btn-sm" type="button" id="reset-demo-data">
+            <span data-icon="refresh" data-icon-size="15"></span> Restore sample data
+          </button>
+        </div>
+
+        <div class="list-shell">
+          <div class="list-head" aria-hidden="true">
+            <span>Appointment</span>
+            <span>Patient</span>
+            <span>Doctor</span>
+            <span>Date &amp; time</span>
+            <span>Status</span>
+            <span>Actions</span>
+          </div>
+          <div id="appointments-list"></div>
+        </div>
+
+        <div id="manage-empty" hidden></div>
+
+        <div class="manage-note">
+          <span data-icon="info" data-icon-size="18"></span>
+          <span>
+            Actions use <strong>event delegation</strong>: one click listener on the list handles
+            every Confirm and Cancel button. Cancelling asks for confirmation first and the change
+            is written straight to <code>localStorage</code>.
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/doctors.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

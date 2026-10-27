@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Doctor directory at Meridian Health Hospital — search specialists by name, department and availability.">
+  <meta name="theme-color" content="#0b2f5b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231573cc'/><path d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Doctor Directory | Meridian Health Hospital</title>
+  <script>
+    /* Marks the page as "JavaScript is on" so scroll-reveal effects run.
+       Safety net: if the scripts ever fail to load, the content stays visible. */
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__HMS_REVEAL_OK !== true) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 1500);
+    });
+  </script>
+</head>
+
+<body data-page="doctors">
+
+  <div id="app-header"></div>
+
+  <main id="main">
+
+    <!-- ========================= PAGE BANNER ========================= -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Doctors</span>
+        </nav>
+        <h1>Our doctor directory</h1>
+        <p>
+          Find a specialist by name or department, check the days they work, and jump
+          straight into the booking form.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== DOCTOR GRID ========================= -->
+    <section class="section">
+      <div class="container">
+
+        <div class="toolbar">
+          <div class="field field--wide">
+            <label class="field-label" for="doctor-search">Search by name or keyword</label>
+            <div class="search-box">
+              <span data-icon="search" data-icon-size="18"></span>
+              <input class="input" type="search" id="doctor-search"
+                     placeholder="Try “cardiology”, “Dr. Riya”, “vaccination”…"
+                     autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="doctor-department">Department</label>
+            <select class="select" id="doctor-department">
+              <option value="">All departments</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="doctor-availability">Availability</label>
+            <select class="select" id="doctor-availability">
+              <option value="any">Any day</option>
+              <option value="today">Available today</option>
+            </select>
+          </div>
+
+          <button class="btn btn-ghost" type="button" id="doctor-reset">
+            <span data-icon="refresh" data-icon-size="16"></span> Reset
+          </button>
+        </div>
+
+        <div class="manage-head">
+          <p class="results-note" id="doctor-count" role="status">Loading doctors…</p>
+          <p class="results-note">
+            <span class="badge badge--success">Today</span>
+            highlighted day = the doctor is in today
+          </p>
+        </div>
+
+        <div class="doctors-grid" id="doctors-grid"></div>
+
+        <div id="doctors-empty" hidden></div>
+
+        <div class="manage-note">
+          <span data-icon="info" data-icon-size="18"></span>
+          <span>
+            Doctor details, fees and schedules are <strong>fictional sample data</strong> created
+            for this project. Use “Book appointment” to open the booking form with the doctor
+            already selected.
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/doctors.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
