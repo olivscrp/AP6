@@ -69,14 +69,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 18px);
+  scroll-padding-top: 128px;
   -webkit-text-size-adjust: 100%;
 }
 
 /* Deep links (services.html#cardiology) must clear the sticky header. */
 section[id],
 .card[id] {
-  scroll-margin-top: calc(var(--header-height) + 24px);
+  scroll-margin-top: 140px;
 }
 
 body {
@@ -150,6 +150,10 @@ button {
 
 .section {
   padding: 4.25rem 0;
+}
+
+#main {
+  padding-top: 120px;
 }
 
 .section--white {
@@ -840,8 +844,11 @@ button {
 
 /* ============================ 9. HEADER ================================== */
 .topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 110;
   background: var(--purple-950);
   color: #cfe2f5;
@@ -882,8 +889,11 @@ button {
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 40px;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 100;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
@@ -2288,7 +2298,8 @@ button {
   }
 
   .site-header {
-    position: sticky;
+    position: fixed;
+    top: 40px;
   }
 
   .header-inner {
