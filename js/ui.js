@@ -69,6 +69,7 @@ HMS.ui = (function () {
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3.5v3M16 3.5v3"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.8 4.8"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    arrowUp: '<path d="M5 17l7-12 7 12z"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.4v5"/><path d="M12 8h.01"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',

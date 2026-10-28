@@ -173,6 +173,28 @@ HMS.app = (function () {
   }
 
   /* --------------------------------------------------------
+   *  Back to top button
+   * ------------------------------------------------------ */
+  function initBackToTop() {
+    const btn = $("#back-to-top");
+    if (!btn) {
+      return;
+    }
+
+    const onScroll = function () {
+      const show = window.scrollY > 300;
+      btn.classList.toggle("is-visible", show);
+    };
+
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* --------------------------------------------------------
    *  Start everything once the HTML is ready
    * ------------------------------------------------------ */
   function start() {
@@ -182,11 +204,12 @@ HMS.app = (function () {
     ui.renderFooter();
     ui.initHeader();
     ui.fillHospitalInfo();
+    ui.renderIcons();
+    initBackToTop();
 
     const page = document.body.dataset.page || "home";
     startPage(page);
 
-    ui.renderIcons();
     ui.initRevealEffects();
   }
 
