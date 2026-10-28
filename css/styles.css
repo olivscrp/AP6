@@ -21,17 +21,14 @@
 
 /* ============================ 1. TOKENS ================================== */
 :root {
-  --blue-950: #08233f;
-  --blue-900: #0b2f5b;
-  --blue-800: #0f4c8a;
-  --blue-700: #1266b3;
-  --blue-600: #1573cc;
-  --blue-500: #2f8be0;
-  --blue-100: #dcebfb;
-  --blue-50: #eef6ff;
-
-  --teal-600: #0d9488;
-  --teal-50: #e5f7f5;
+  --purple-950: #1e0b3f;
+  --purple-900: #2b135b;
+  --purple-800: #3c1a8a;
+  --purple-700: #4e2bb3;
+  --purple-600: #5b3ccc;
+  --purple-500: #7f58e0;
+  --purple-100: #e5dcfb;
+  --purple-50: #f0ecff;
 
   --ink: #0e2233;
   --body: #40566d;
@@ -47,7 +44,7 @@
   --warning-bg: #fdf2e0;
   --danger: #c0392b;
   --danger-bg: #fdecea;
-  --info: #1266b3;
+  --info: #4e2bb3;
   --info-bg: #e7f2fd;
 
   --radius: 16px;
@@ -123,7 +120,7 @@ p {
 }
 
 a {
-  color: var(--blue-700);
+  color: var(--purple-700);
   text-decoration: none;
 }
 
@@ -160,7 +157,7 @@ button {
 }
 
 .section--tint {
-  background: linear-gradient(180deg, var(--blue-50), var(--surface));
+  background: linear-gradient(180deg, var(--purple-50), var(--surface));
 }
 
 .section-head {
@@ -184,8 +181,8 @@ button {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
   border-radius: var(--radius-pill);
 }
 
@@ -243,7 +240,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue-500);
+  outline: 3px solid var(--purple-500);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -294,22 +291,22 @@ button {
 
 .btn-primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  background: linear-gradient(135deg, var(--purple-600), var(--purple-700));
   box-shadow: 0 8px 18px rgba(21, 115, 204, 0.3);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--blue-700), var(--blue-800));
+  background: linear-gradient(135deg, var(--purple-700), var(--purple-800));
   box-shadow: 0 10px 22px rgba(21, 115, 204, 0.36);
 }
 
 .btn-soft {
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
 }
 
 .btn-soft:hover {
-  background: var(--blue-500);
+  background: var(--purple-500);
   color: #fff;
 }
 
@@ -320,8 +317,8 @@ button {
 }
 
 .btn-ghost:hover {
-  border-color: var(--blue-500);
-  color: var(--blue-700);
+  border-color: var(--purple-500);
+  color: var(--purple-700);
 }
 
 .btn-success {
@@ -362,8 +359,8 @@ button {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
   border-radius: var(--radius-pill);
 }
 
@@ -380,14 +377,14 @@ button {
 }
 
 .chip-btn:hover {
-  border-color: var(--blue-500);
-  color: var(--blue-700);
+  border-color: var(--purple-500);
+  color: var(--purple-700);
 }
 
 .chip-btn.is-active {
   color: #fff;
-  background: var(--blue-600);
-  border-color: var(--blue-600);
+  background: var(--purple-600);
+  border-color: var(--purple-600);
 }
 
 .badge {
@@ -441,7 +438,7 @@ button {
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
-  border-color: var(--blue-100);
+  border-color: var(--purple-100);
 }
 
 .card h3 {
@@ -545,7 +542,7 @@ button {
 .select:focus,
 .textarea:focus {
   outline: none;
-  border-color: var(--blue-500);
+  border-color: var(--purple-500);
   box-shadow: 0 0 0 4px rgba(47, 139, 224, 0.18);
 }
 
@@ -604,7 +601,7 @@ button {
   width: 18px;
   height: 18px;
   margin-top: 0.2rem;
-  accent-color: var(--blue-600);
+  accent-color: var(--purple-600);
   flex: 0 0 auto;
 }
 
@@ -649,17 +646,17 @@ button {
 }
 
 .radio-chip:hover span {
-  border-color: var(--blue-500);
+  border-color: var(--purple-500);
 }
 
 .radio-chip input:checked + span {
-  color: var(--blue-700);
-  background: var(--blue-100);
-  border-color: var(--blue-500);
+  color: var(--purple-700);
+  background: var(--purple-100);
+  border-color: var(--purple-500);
 }
 
 .radio-chip input:focus-visible + span {
-  outline: 3px solid var(--blue-500);
+  outline: 3px solid var(--purple-500);
   outline-offset: 2px;
 }
 
@@ -685,10 +682,10 @@ button {
   padding-bottom: 0.6rem;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--blue-700);
+  color: var(--purple-700);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  border-bottom: 2px solid var(--blue-50);
+  border-bottom: 2px solid var(--purple-50);
 }
 
 .form-section-title:first-of-type {
@@ -843,7 +840,10 @@ button {
 
 /* ============================ 9. HEADER ================================== */
 .topbar {
-  background: var(--blue-950);
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  background: var(--purple-950);
   color: #cfe2f5;
   font-size: 0.83rem;
 }
@@ -864,7 +864,7 @@ button {
 }
 
 .topbar-item .icon {
-  color: var(--blue-500);
+  color: var(--purple-500);
 }
 
 .topbar-item strong,
@@ -873,7 +873,7 @@ button {
 }
 
 .topbar-item a:hover {
-  color: var(--blue-500);
+  color: var(--purple-500);
   text-decoration: none;
 }
 
@@ -920,7 +920,7 @@ button {
   width: 44px;
   height: 44px;
   color: #fff;
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  background: linear-gradient(135deg, var(--purple-500), var(--purple-700));
   border-radius: 13px;
   box-shadow: 0 8px 18px rgba(21, 115, 204, 0.32);
 }
@@ -938,7 +938,7 @@ button {
 .brand-text strong {
   font-size: 1.12rem;
   letter-spacing: -0.02em;
-  color: var(--blue-900);
+  color: var(--purple-900);
 }
 
 .brand-text small {
@@ -973,14 +973,14 @@ button {
 }
 
 .nav-link:hover {
-  color: var(--blue-700);
-  background: var(--blue-50);
+  color: var(--purple-700);
+  background: var(--purple-50);
   text-decoration: none;
 }
 
 .nav-link.is-active {
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
 }
 
 .nav-cta {
@@ -988,15 +988,15 @@ button {
 }
 
 .nav-cta.is-active {
-  box-shadow: 0 0 0 3px var(--blue-100);
+  box-shadow: 0 0 0 3px var(--purple-100);
 }
 
 .nav-toggle {
   display: none;
   margin-inline-start: auto;
   padding: 0.45rem;
-  color: var(--blue-900);
-  background: var(--blue-50);
+  color: var(--purple-900);
+  background: var(--purple-50);
   border: 1px solid var(--border);
   border-radius: 10px;
   cursor: pointer;
@@ -1006,7 +1006,7 @@ button {
 .site-footer {
   margin-top: 3.5rem;
   color: #b9cde1;
-  background: linear-gradient(160deg, var(--blue-950), var(--blue-900));
+  background: linear-gradient(160deg, var(--purple-950), var(--purple-900));
 }
 
 .footer-grid {
@@ -1067,7 +1067,7 @@ button {
 
 .footer-contact .icon {
   margin-top: 0.22rem;
-  color: var(--blue-500);
+  color: var(--purple-500);
 }
 
 .footer-emergency {
@@ -1100,7 +1100,7 @@ button {
   color: #dbe9f8;
   background:
     radial-gradient(900px 420px at 85% -10%, rgba(47, 139, 224, 0.55), transparent 60%),
-    linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 55%, var(--blue-700) 100%);
+    linear-gradient(135deg, var(--purple-950) 0%, var(--purple-800) 55%, var(--purple-700) 100%);
 }
 
 .hero::after {
@@ -1177,7 +1177,7 @@ button {
 
 .hero .btn-ghost:hover {
   background: #fff;
-  color: var(--blue-800);
+  color: var(--purple-800);
 }
 
 .hero-trust {
@@ -1244,7 +1244,7 @@ button {
   font-size: clamp(1.35rem, 2.4vw, 1.7rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--blue-900);
+  color: var(--purple-900);
 }
 
 .emergency-list {
@@ -1262,7 +1262,7 @@ button {
 
 .emergency-list .icon {
   margin-top: 0.2rem;
-  color: var(--blue-600);
+  color: var(--purple-600);
 }
 
 .emergency-card .btn {
@@ -1300,14 +1300,14 @@ button {
 }
 
 .section-nav a:hover {
-  background: var(--blue-50);
-  color: var(--blue-700);
+  background: var(--purple-50);
+  color: var(--purple-700);
   text-decoration: none;
 }
 
 .section-nav a.is-active {
   color: #fff;
-  background: var(--blue-600);
+  background: var(--purple-600);
 }
 
 /* About ------------------------------------------------------------------ */
@@ -1336,8 +1336,8 @@ button {
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
   border-radius: 12px;
 }
 
@@ -1356,8 +1356,8 @@ button {
   display: grid;
   gap: 1rem;
   padding: 1.6rem;
-  background: linear-gradient(150deg, var(--blue-50), #fff);
-  border: 1px solid var(--blue-100);
+  background: linear-gradient(150deg, var(--purple-50), #fff);
+  border: 1px solid var(--purple-100);
   border-radius: 22px;
 }
 
@@ -1397,7 +1397,7 @@ button {
 
 .hours-row.is-highlighted {
   color: #fff;
-  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  background: linear-gradient(135deg, var(--purple-600), var(--purple-700));
 }
 
 .hours-row.is-highlighted strong,
@@ -1426,7 +1426,7 @@ button {
   font-size: clamp(1.7rem, 3vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--blue-700);
+  color: var(--purple-700);
 }
 
 .stat-label {
@@ -1468,7 +1468,7 @@ button {
   height: 52px;
   margin-bottom: 0.9rem;
   color: #fff;
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  background: linear-gradient(135deg, var(--purple-500), var(--purple-700));
   border-radius: 16px;
 }
 
@@ -1500,7 +1500,7 @@ button {
   gap: 1.3rem;
   padding: 2.2rem 2.4rem;
   color: #dbe9f8;
-  background: linear-gradient(120deg, var(--blue-800), var(--blue-600));
+  background: linear-gradient(120deg, var(--purple-800), var(--purple-600));
   border-radius: 22px;
   box-shadow: var(--shadow);
 }
@@ -1530,7 +1530,7 @@ button {
 
 .cta-band .btn-ghost:hover {
   background: #fff;
-  color: var(--blue-800);
+  color: var(--purple-800);
 }
 
 /* ============================ 11. PAGE HERO ============================== */
@@ -1540,7 +1540,7 @@ button {
   color: #dbe9f8;
   background:
     radial-gradient(700px 320px at 90% -30%, rgba(47, 139, 224, 0.5), transparent 60%),
-    linear-gradient(120deg, var(--blue-950), var(--blue-800));
+    linear-gradient(120deg, var(--purple-950), var(--purple-800));
 }
 
 .page-hero-inner {
@@ -1652,12 +1652,12 @@ button {
   justify-content: center;
   width: 54px;
   height: 54px;
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
   border-radius: 16px;
 }
 
-.service-icon--diagnostic { color: var(--teal-600); background: var(--teal-50); }
+.service-icon--diagnostic { color: var(--purple-600); background: var(--purple-100); }
 .service-icon--surgical { color: #7c3aed; background: #f1ebfe; }
 .service-icon--emergency { color: var(--danger); background: var(--danger-bg); }
 .service-icon--support { color: var(--warning); background: var(--warning-bg); }
@@ -1781,8 +1781,8 @@ button {
 
 .day-chip.is-today {
   color: #fff;
-  background: var(--teal-600);
-  border-color: var(--teal-600);
+  background: var(--purple-600);
+  border-color: var(--purple-600);
 }
 
 .shift-note {
@@ -1852,7 +1852,7 @@ button {
   font-size: 0.8rem;
   font-weight: 700;
   color: #fff;
-  background: var(--blue-600);
+  background: var(--purple-600);
   border-radius: 50%;
 }
 
@@ -1870,7 +1870,7 @@ button {
 }
 
 .privacy-note .icon {
-  color: var(--blue-600);
+  color: var(--purple-600);
   margin-top: 0.15rem;
 }
 
@@ -1958,7 +1958,7 @@ button {
   padding: 1.15rem 1.2rem;
   background: #fff;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--blue-600);
+  border-left: 4px solid var(--purple-600);
   border-radius: 14px;
   box-shadow: var(--shadow-sm);
 }
@@ -1969,8 +1969,8 @@ button {
   justify-content: center;
   width: 42px;
   height: 42px;
-  color: var(--blue-700);
-  background: var(--blue-100);
+  color: var(--purple-700);
+  background: var(--purple-100);
   border-radius: 12px;
 }
 
@@ -2011,7 +2011,7 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--muted);
-  background: var(--blue-50);
+  background: var(--purple-50);
   border-bottom: 1px solid var(--border);
 }
 
@@ -2092,13 +2092,13 @@ button {
   padding: 0.95rem 1.1rem;
   font-size: 0.87rem;
   color: var(--body);
-  background: var(--blue-50);
-  border: 1px solid var(--blue-100);
+  background: var(--purple-50);
+  border: 1px solid var(--purple-100);
   border-radius: var(--radius-sm);
 }
 
 .manage-note .icon {
-  color: var(--blue-600);
+  color: var(--purple-600);
   margin-top: 0.15rem;
 }
 
@@ -2131,8 +2131,8 @@ button {
   justify-content: center;
   width: 64px;
   height: 64px;
-  color: var(--blue-600);
-  background: var(--blue-100);
+  color: var(--purple-600);
+  background: var(--purple-100);
   border-radius: 50%;
 }
 

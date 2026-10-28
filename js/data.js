@@ -22,15 +22,15 @@ HMS.data = (function () {
    *  1. HOSPITAL INFORMATION  (objects)
    * ------------------------------------------------------- */
   const hospital = {
-    name: "Meridian Health Hospital",
-    shortName: "Meridian",
+    name: "Swift Health Hospital",
+    shortName: "Swift",
     tagline: "Compassionate care, every single day.",
     founded: 1998,
-    address: "24 Lakeside Avenue, Greenfield City, GC 40212",
-    phone: "+1 (800) 555-0142",
-    email: "care@meridianhealth.example",
-    emergencyPhone: "+1 (800) 555-0119",
-    ambulancePhone: "+1 (800) 555-0100",
+    address: "123 Osmeña Boulevard, Cebu City, Cebu 6000",
+    phone: "+63 (32) 555-0142",
+    email: "care@swifthealth.example",
+    emergencyPhone: "+63 (32) 555-0119",
+    ambulancePhone: "+63 (32) 555-0100",
     receptionHours: "Mon – Fri, 8:00 AM – 8:00 PM",
     license: "Fictional demonstration clinic — no real medical licence"
   };

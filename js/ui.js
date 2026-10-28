@@ -312,7 +312,7 @@ HMS.ui = (function () {
       "</strong><small>Health Hospital</small></span></a>" +
       "<p>" +
       escapeHtml(data.hospital.tagline) +
-      " Serving Greenfield City since " +
+      " Serving Cebu City since " +
       data.hospital.founded +
       ".</p>" +
       '<p class="footer-note">' +
